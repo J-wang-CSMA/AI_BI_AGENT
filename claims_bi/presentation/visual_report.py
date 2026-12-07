@@ -7,8 +7,8 @@ import os
 from pathlib import Path
 import tempfile
 
-from .plan import TIME_DIMENSIONS
-from .analytics import IDENTITY
+from ..agent.plan import TIME_DIMENSIONS
+from ..sql.analytics import IDENTITY
 from .render import display_value, format_value, label
 
 

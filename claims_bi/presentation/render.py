@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from numbers import Real
 
-from .plan import TIME_DIMENSIONS, Plan
+from ..agent.plan import TIME_DIMENSIONS, Plan
 
 LABELS = {
     "claim_count": "Claims", "visit_count": "Visits", "entity_count": "Count",
@@ -58,7 +58,7 @@ def table(columns: list[str], rows: list[list]) -> str:
 
 def describe(plan: Plan, as_of: date, display_labels=None) -> str:
     """State the population, time window and business meaning behind a result."""
-    from .analytics import baseline_bounds, period_bounds
+    from ..sql.analytics import baseline_bounds, period_bounds
 
     start, end = period_bounds(plan, as_of)
     if start is not None:
@@ -128,7 +128,7 @@ def display_value(dimension, value, labels=None) -> str:
     raw = str(value)
     name = (labels or {}).get((dimension, raw))
     if dimension == "country" and (not name or str(name).casefold() == raw.casefold()):
-        from .countries import COUNTRY_CODES
+        from ..domain.countries import COUNTRY_CODES
 
         name = next((country.title() for country, code in COUNTRY_CODES.items() if code == raw.upper()), None)
     if name and str(name).casefold() != raw.casefold():

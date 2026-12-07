@@ -2,11 +2,11 @@
 
 from dataclasses import dataclass
 
-from ..analytics import IDENTITY, LOOKUPS, _literal
-from ..countries import COUNTRY_ALIASES
-from ..database import execute
-from ..plan import DimensionFilter, Plan
-from ..telemetry import span
+from ..sql.analytics import IDENTITY, LOOKUPS, _literal
+from ..domain.countries import COUNTRY_ALIASES
+from ..sql.database import execute
+from ..agent.plan import DimensionFilter, Plan
+from ..telemetry.tracing import span
 
 REGISTRIES = {
     "provider": ("provider", "provider_id", "name"),

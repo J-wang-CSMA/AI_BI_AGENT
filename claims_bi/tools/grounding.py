@@ -2,12 +2,12 @@
 
 import re
 
-from ..analytics import LOOKUPS, _literal
-from ..countries import COUNTRY_ALIASES, COUNTRY_CODES
-from ..database import execute
-from ..telemetry import span
+from ..sql.analytics import LOOKUPS, _literal
+from ..domain.countries import COUNTRY_ALIASES, COUNTRY_CODES
+from ..sql.database import execute
+from ..telemetry.tracing import span
 from .binding import REGISTRIES, resolve_rows
-from .catalog import REPORT_UNIT_NAMES
+from ..domain.catalog import REPORT_UNIT_NAMES
 
 
 def _words(value: str) -> tuple[str, ...]:
@@ -115,7 +115,7 @@ class GroundingSession:
 
     def review(self, record, question: str):
         """Check proposed selections and independently account for named values absent from the draft."""
-        from .intent import IntentIssue
+        from ..agent.intent import IntentIssue
 
         population = getattr(record, "population", None)
         sets = [(("population", "filters"), population.filters)] if population else []

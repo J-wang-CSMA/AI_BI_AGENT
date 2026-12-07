@@ -1,6 +1,6 @@
 """The claims reporting vocabulary and conventions visible to the hosted interpreter."""
 
-from ..business import CATALOG_VERSION, REFERENCE_RULES
+from .business import CATALOG_VERSION, REFERENCE_RULES
 
 MODEL = "gpt-5.4-mini-2026-03-17"
 ENDPOINT = "https://api.openai.com/v1"

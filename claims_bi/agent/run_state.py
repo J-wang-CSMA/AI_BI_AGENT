@@ -5,8 +5,8 @@ import os
 from time import perf_counter
 from typing import Protocol
 
-from .telemetry import annotate
-from .meter import PRICES
+from ..telemetry.tracing import annotate
+from ..telemetry.meter import PRICES
 
 
 class AccessDecision(Protocol):

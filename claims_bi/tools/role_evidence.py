@@ -1,8 +1,8 @@
 """Validate evidence for an interpreted decision occurrence and a requested calendar breakdown."""
 
-from ..plan import TIME_DIMENSIONS
+from ..agent.plan import TIME_DIMENSIONS
 from .calendar_evidence import UNITS, tokens
-from .catalog import DECISION_STATES, REPORT_SUBJECTS
+from ..domain.catalog import DECISION_STATES, REPORT_SUBJECTS
 
 
 def _bare_status_description(clock) -> bool:
@@ -47,7 +47,7 @@ def _calendar_output_cue(group, population, question) -> bool:
 
 def review_decision_and_grain(record, question):
     """Find local evidence conflicts without selecting an operation or modifying a report."""
-    from .intent import IntentIssue, Ranking, Share
+    from ..agent.intent import IntentIssue, Ranking, Share
 
     findings = []
     population = record.population

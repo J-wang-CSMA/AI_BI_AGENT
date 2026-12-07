@@ -10,10 +10,10 @@ from time import perf_counter
 from uuid import uuid4
 
 from ..config import ConfigurationError, load_env
-from ..run_state import Run
-from ..telemetry import annotate, trace_session
-from ..views import FORMATS
-from .service import answer
+from ..agent.run_state import Run
+from ..telemetry.tracing import annotate, trace_session
+from ..presentation.views import FORMATS
+from ..agent.service import answer
 
 
 def write_receipt(directory, question, as_of, response):

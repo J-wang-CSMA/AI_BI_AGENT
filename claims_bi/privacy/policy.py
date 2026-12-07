@@ -9,7 +9,7 @@ from math import exp, sqrt
 from pathlib import Path
 from unicodedata import normalize
 
-from .catalog import RESTRICTIONS
+from ..domain.catalog import RESTRICTIONS
 
 
 class Reason(StrEnum):
@@ -318,7 +318,7 @@ def assess(question: str) -> Decision:
         or len(question) > 8000
     ):
         return decision
-    from .privacy_evidence import prediction
+    from .evidence import prediction
 
     model = _model()
     uncertain = False

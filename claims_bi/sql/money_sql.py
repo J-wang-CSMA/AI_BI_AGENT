@@ -1,6 +1,6 @@
 """Compile exact fixed-point monetary arithmetic to standalone DuckDB SQL."""
 
-from .business import FX_SCALE, MONEY_SCALE, REPORT_CURRENCY
+from ..domain.business import FX_SCALE, MONEY_SCALE, REPORT_CURRENCY
 
 
 def _scaled(units: str, scale: int = FX_SCALE) -> str:

@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .config import result_limit
+from ..config import result_limit
 
 
 Dimension = Literal[

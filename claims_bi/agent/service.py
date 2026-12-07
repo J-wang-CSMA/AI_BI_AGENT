@@ -2,17 +2,17 @@
 
 from datetime import date
 
-from ..analytics import compile_query
-from ..database import execute
-from ..render import build_report
-from ..telemetry import annotate, span
-from ..views import present
-from .binding import AmbiguousIdentity, bind
+from ..sql.analytics import compile_query
+from ..sql.database import execute
+from ..presentation.render import build_report
+from ..telemetry.tracing import annotate, span
+from ..presentation.views import present
+from ..tools.binding import AmbiguousIdentity, bind
 
 
 def answer(question: str, as_of: date, run) -> dict:
     """Admit the original wording locally before it can reach any model or lookup."""
-    from .privacy import assess
+    from ..privacy.policy import assess
 
     with span("agent.privacy"):
         decision = assess(question)
@@ -26,7 +26,7 @@ def answer(question: str, as_of: date, run) -> dict:
             run.path.append("clarify access locally")
         return run.finish(decision.outcome, decision.answer)
 
-    from .grounding import GroundingSession
+    from ..tools.grounding import GroundingSession
     from .planner import UnverifiedContract, plan_question
 
     run.route = "general"

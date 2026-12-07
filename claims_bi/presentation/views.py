@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from .render import Report
-from .telemetry import annotate, span
+from ..telemetry.tracing import annotate, span
 
 
 FORMATS = ("auto", "text", "number", "table", "chart", "dashboard")

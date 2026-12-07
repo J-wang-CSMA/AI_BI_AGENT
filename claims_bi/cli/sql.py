@@ -3,8 +3,8 @@
 import argparse
 import json
 
-from .database import execute
-from .telemetry import annotate
+from ..sql.database import execute
+from ..telemetry.tracing import annotate
 
 
 def main() -> None:

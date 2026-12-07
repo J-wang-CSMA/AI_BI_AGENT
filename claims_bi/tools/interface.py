@@ -3,7 +3,7 @@
 from copy import deepcopy
 from functools import lru_cache
 
-from .intent import MENU
+from ..agent.intent import MENU
 
 
 @lru_cache(maxsize=1)

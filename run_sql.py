@@ -1,14 +1,14 @@
 """Run the standard read-only SQL command inside a local OpenTelemetry trace."""
 
 from claims_bi.config import load_env
-from claims_bi.telemetry import trace_session
+from claims_bi.telemetry.tracing import trace_session
 
 
 def main() -> None:
     """Start one traced SQL request through the standard public gateway."""
     load_env()
     with trace_session("sql.request"):
-        from claims_bi.sql_cli import main as run_sql
+        from claims_bi.cli.sql import main as run_sql
 
         run_sql()
 

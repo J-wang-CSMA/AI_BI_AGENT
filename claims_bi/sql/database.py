@@ -15,8 +15,8 @@ from sqlglot.errors import SqlglotError
 from sqlglot.optimizer.normalize_identifiers import normalize_identifiers
 from sqlglot.optimizer.scope import traverse_scope
 
-from .config import ConfigurationError, load_env, positive_setting, result_limit
-from .telemetry import annotate, operators_enabled, record_operators, span
+from ..config import ConfigurationError, load_env, positive_setting, result_limit
+from ..telemetry.tracing import annotate, operators_enabled, record_operators, span
 
 
 PUBLIC_COLUMNS = {

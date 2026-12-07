@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ..config import result_limit
 
-from ..plan import (
+from .plan import (
     REGISTRY_DIMENSIONS,
     TIME_DIMENSIONS,
     Dimension,
@@ -16,8 +16,8 @@ from ..plan import (
     Metric,
     Plan,
 )
-from .calendar_evidence import check_named, check_relative, written_dates
-from .catalog import CATALOG_VERSION, CLOCKS, GAPS, RESTRICTIONS
+from ..tools.calendar_evidence import check_named, check_relative, written_dates
+from ..domain.catalog import CATALOG_VERSION, CLOCKS, GAPS, RESTRICTIONS
 
 View = Literal["auto", "text", "number", "table", "chart", "dashboard"]
 Multiplicity = Literal["single", "all_matching"]
@@ -818,7 +818,7 @@ def accept(operation: str, record: Request, question: str, as_of: date, groundin
         )
     population = getattr(record, "population", None)
     if population and grounding:
-        from .role_evidence import review_decision_and_grain
+        from ..tools.role_evidence import review_decision_and_grain
 
         findings.extend(review_decision_and_grain(record, question))
     if population:
@@ -835,7 +835,7 @@ def accept(operation: str, record: Request, question: str, as_of: date, groundin
                 )
             )
         elif grounding and state:
-            from .grounding import _quoted
+            from ..tools.grounding import _quoted
 
             if not _quoted(state.state, state.quote, "") and (
                 not state.membership_anchor or not _quoted(state.membership_anchor, state.quote, "")

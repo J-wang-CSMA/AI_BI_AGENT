@@ -54,6 +54,23 @@ python run_sql.py --sql "SELECT COUNT(*) AS n FROM claim"
 
 This command counts stored rows, including revisions. Business questions count claims according to the population and dates in the question. Both commands use the same read-only SQL executor. The direct SQL command runs locally without a model key. It returns `ok`, `columns` and `rows` on success, or `ok` and `error` when a query is denied or fails.
 
+## Source layout
+
+To follow a question through the code, start with [the request controller](claims_bi/agent/service.py). It checks whether the question can be answered, asks the planner for a typed decision, and passes an accepted calculation to the SQL and presentation packages. Both root commands are registered in [submission.json](submission.json).
+
+| Package | Responsibility |
+|---|---|
+| [cli](claims_bi/cli/) | Reads command-line arguments for the question and SQL commands and writes their JSON responses. |
+| [agent](claims_bi/agent/) | Coordinates a request, calls the hosted planner, validates its decision, and keeps track of the SQL and steps taken. |
+| [tools](claims_bi/tools/) | Defines the functions available to the planner. Local tools check date and grouping evidence, look up named entities, and bind verified identifiers to filters. |
+| [domain](claims_bi/domain/) | Defines claim grain, decision dates, currency conventions and country names. Its catalog also describes those rules to the planner. |
+| [privacy](claims_bi/privacy/) | Assesses the original question locally. The fitted policy data sits alongside the code that reads it. |
+| [sql](claims_bi/sql/) | Compiles aggregates, rankings and comparisons into DuckDB SQL. Its read-only executor is shared by both commands. |
+| [presentation](claims_bi/presentation/) | Formats result rows as text or tables and builds an offline chart or dashboard when requested. |
+| [telemetry](claims_bi/telemetry/) | Records OpenTelemetry spans and accounts for model usage and cost. |
+
+[Configuration](claims_bi/config.py) reads the environment and constructs the model client. The settings are listed in [.env.example](.env.example).
+
 ## Questions for the data owner
 
 The agent counts distinct claims when reporting visits. Can one encounter generate several claims, and is there an encounter identifier to link them? It treats each exchange rate as local currency units per SGD and converts the submitted amount before aggregation. Is that the rate convention for every currency, and is there a separate ledger for amounts actually paid?

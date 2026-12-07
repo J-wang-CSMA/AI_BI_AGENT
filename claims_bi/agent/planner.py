@@ -7,13 +7,13 @@ from datetime import date
 from pydantic import ValidationError
 
 from ..config import ConfigurationError, model_client, positive_setting
-from ..meter import PRICES, cache_writes, charge, reserve, settle, usage_counts
-from ..telemetry import annotate, span
-from .calendar_evidence import completed_unit
-from .catalog import INSTRUCTIONS, MODEL
-from .grounding import GroundingSession
+from ..telemetry.meter import PRICES, cache_writes, charge, reserve, settle, usage_counts
+from ..telemetry.tracing import annotate, span
+from ..tools.calendar_evidence import completed_unit
+from ..domain.catalog import INSTRUCTIONS, MODEL
+from ..tools.grounding import GroundingSession
 from .intent import MENU, AcceptedIntent, Clarification, IntentIssue, accept
-from .interface import (
+from ..tools.interface import (
     apply_correction,
     check_replacement,
     correction,
@@ -158,7 +158,7 @@ def _preserve_selections(original, repaired, increasing, writable, disputed_stat
 
 def _preserve_group_keys(original, repaired, fields):
     """A disputed date breakdown may change its time grain without moving or removing other axes."""
-    from ..plan import TIME_DIMENSIONS
+    from .plan import TIME_DIMENSIONS
 
     for field in fields:
         if field not in {"groups", "within", "denominator_by"}:
