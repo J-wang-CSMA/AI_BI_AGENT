@@ -1,0 +1,6 @@
+duckdb==2.0.1
+openai==3.65.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+sqlglot==30.38.0
+opentelemetry-sdk==1.38.0
